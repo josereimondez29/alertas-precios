@@ -1,0 +1,9 @@
+datos/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.servidor.pid
+*.db
+*.db-wal
+*.db-shm
