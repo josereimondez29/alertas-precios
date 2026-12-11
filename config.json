@@ -1,0 +1,72 @@
+{
+  "db": "datos/precios.db",
+  "historial": "fixtures/historial.csv",
+  "cooldown_horas": 12,
+  "notificar": {
+    "archivo": "datos",
+    "telegram": false,
+    "correo": false
+  },
+  "productos": [
+    {
+      "id": "cafetera-xyz",
+      "nombre": "Cafetera XYZ 1.5L",
+      "fuente": "html",
+      "url": "fixtures/producto.html",
+      "selectores": {
+        "nombre": "#nombre",
+        "precio": "#producto .precio",
+        "moneda": ".moneda",
+        "disponible": ".stock"
+      }
+    },
+    {
+      "id": "monitor-27",
+      "nombre": "Monitor 27\" QHD",
+      "fuente": "json_api",
+      "url": "fixtures/api.json",
+      "selectores": {
+        "base": "productos[0]",
+        "id": "sku",
+        "nombre": "nombre",
+        "precio": "precio",
+        "moneda": "moneda",
+        "disponible": "disponible"
+      }
+    },
+    {
+      "id": "mouse-inalambrico",
+      "nombre": "Mouse Inalámbrico",
+      "fuente": "json_api",
+      "url": "fixtures/api.json",
+      "selectores": {
+        "base": "productos[1]",
+        "id": "sku",
+        "nombre": "nombre",
+        "precio": "precio",
+        "moneda": "moneda",
+        "disponible": "disponible"
+      }
+    },
+    {
+      "id": "teclado-mecanico",
+      "nombre": "Teclado Mecánico",
+      "fuente": "csv",
+      "url": "fixtures/ofertas.csv",
+      "selectores": {
+        "id": "id",
+        "nombre": "nombre",
+        "precio": "precio",
+        "moneda": "moneda",
+        "disponible": "disponible"
+      }
+    }
+  ],
+  "reglas": [
+    {"nombre": "caida_fuerte", "tipo": "caida_pct", "umbral": 20, "severidad": "alta"},
+    {"nombre": "subida_fuerte", "tipo": "subida_pct", "umbral": 10, "severidad": "media"},
+    {"nombre": "objetivo_cafetera", "tipo": "objetivo", "valor": 95, "producto": "cafetera-xyz", "severidad": "media"},
+    {"nombre": "reposicion", "tipo": "vuelta_stock", "severidad": "alta"},
+    {"nombre": "nuevo_minimo", "tipo": "minimo_historico", "severidad": "baja"}
+  ]
+}
