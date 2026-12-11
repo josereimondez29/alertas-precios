@@ -1,0 +1,20 @@
+[Unit]
+Description=Monitor de precios con alertas (GB Automations)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/alertas-precios
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/home/pi/alertas-precios/.env
+ExecStart=/usr/bin/python3 -m src.main --cada 300 --config config.json
+Restart=always
+RestartSec=60
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

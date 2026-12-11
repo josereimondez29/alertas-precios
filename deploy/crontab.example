@@ -1,0 +1,3 @@
+# Medición cada 15 minutos. El cooldown de config.json evita repetir la misma alerta.
+# Ajusta la ruta y el intérprete a tu instalación.
+*/15 * * * * cd /home/pi/alertas-precios && /usr/bin/python3 -m src.main --una-vez --config config.json >> datos/cron.log 2>&1
